@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6efe6">
+  <title>Gatitos huérfanos · Seguimiento de peso</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+  <header class="cabecera">
+    <h1>🐱 Gatitos huérfanos</h1>
+    <p id="subtitulo" class="subtitulo"></p>
+  </header>
+
+  <!-- Banner: borrador local recuperado -->
+  <div id="banner-borrador" class="banner banner-borrador oculto" role="alert">
+    <span id="banner-borrador-texto"></span>
+    <div class="banner-botones">
+      <button id="btn-mantener-borrador" class="btn btn-mini">Mantener</button>
+      <button id="btn-descartar-borrador" class="btn btn-mini btn-secundario">Descartar</button>
+    </div>
+  </div>
+
+  <main>
+    <!-- 1. Tarjetas -->
+    <section id="tarjetas" class="tarjetas" aria-label="Resumen por gatito"></section>
+
+    <!-- 2. Gráfico -->
+    <section class="seccion">
+      <h2>Curva de crecimiento</h2>
+      <div id="filtros-grafico" class="chips" role="group" aria-label="Ver gráfico de"></div>
+      <div class="grafico-contenedor">
+        <canvas id="grafico"></canvas>
+      </div>
+    </section>
+
+    <!-- 3. Estadísticas -->
+    <section class="seccion">
+      <h2>Ganancia diaria</h2>
+      <ul id="estadisticas" class="estadisticas"></ul>
+    </section>
+
+    <!-- 4. Tabla (solo lectura hasta pulsar Editar) -->
+    <section class="seccion" id="seccion-tabla">
+      <div class="seccion-cabecera">
+        <h2>Historial de pesos <span class="unidad">(g)</span></h2>
+        <button id="btn-editar" class="btn btn-mini">✏️ Editar</button>
+      </div>
+      <div class="tabla-contenedor">
+        <table id="tabla-pesos">
+          <thead></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div id="controles-edicion" class="oculto">
+        <div class="anadir-fila">
+          <input type="date" id="nueva-fecha" aria-label="Fecha nueva">
+          <button id="btn-anadir-dia" class="btn">+ Añadir día</button>
+        </div>
+        <p class="nota">Toca el asterisco bajo una celda para marcar el valor como estimado. Celda vacía = sin pesaje.</p>
+      </div>
+      <p class="nota">* = valor estimado, no medido.</p>
+    </section>
+
+    <!-- 5. Exportar -->
+    <section class="seccion">
+      <h2>Guardar cambios</h2>
+      <p class="nota">Los cambios se guardan solo en este navegador. Para hacerlos permanentes, descarga el archivo y súbelo al repositorio (commit).</p>
+      <div class="exportar-botones">
+        <button id="btn-descargar" class="btn btn-primario">⬇ Descargar data.json</button>
+        <button id="btn-copiar" class="btn">⧉ Copiar JSON</button>
+      </div>
+    </section>
+
+    <footer class="pie">
+      <p id="descripcion"></p>
+    </footer>
+  </main>
+
+  <!-- Barra fija inferior: modo edición o cambios sin exportar -->
+  <div id="barra-inferior" class="barra-inferior oculto">
+    <div id="barra-edicion" class="barra-contenido barra-edicion oculto">
+      <span>✏️ Editando</span>
+      <div class="banner-botones">
+        <button id="btn-guardar" class="btn btn-mini btn-primario">Guardar</button>
+        <button id="btn-cancelar" class="btn btn-mini">Salir sin guardar</button>
+      </div>
+    </div>
+    <div id="barra-cambios" class="barra-contenido oculto" role="status">
+      <span>⚠ Cambios sin exportar</span>
+      <div class="banner-botones">
+        <button id="btn-descargar-2" class="btn btn-mini">Descargar</button>
+        <button id="btn-copiar-2" class="btn btn-mini">Copiar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

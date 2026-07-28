@@ -1,0 +1,413 @@
+/* Mobile-first. Tema claro cálido. */
+:root {
+  --fondo: #f6efe6;
+  --tarjeta: #ffffff;
+  --texto: #2d2a26;
+  --texto-suave: #7a736a;
+  --borde: #e5dccf;
+  --acento: #b5651d;
+  --verde: #2e7d32;
+  --rojo: #c62828;
+  --naranja: #e65100;
+  --aviso-fondo: #fff3cd;
+  --aviso-borde: #ffe08a;
+  --radio: 12px;
+  --sombra: 0 1px 3px rgba(45, 42, 38, 0.08);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--fondo);
+  color: var(--texto);
+  line-height: 1.45;
+  /* hueco para el banner fijo inferior */
+  padding-bottom: 4.5rem;
+}
+
+.oculto { display: none !important; }
+
+/* ---------- Cabecera ---------- */
+.cabecera {
+  padding: 1.1rem 1rem 0.6rem;
+  text-align: center;
+}
+.cabecera h1 {
+  margin: 0;
+  font-size: 1.35rem;
+}
+.subtitulo {
+  margin: 0.25rem 0 0;
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+}
+
+main {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 0 0.75rem;
+}
+
+.seccion {
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  padding: 0.9rem;
+  margin-top: 0.9rem;
+}
+.seccion h2 {
+  margin: 0 0 0.6rem;
+  font-size: 1.05rem;
+}
+.seccion-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-bottom: 0.6rem;
+}
+.seccion-cabecera h2 { margin: 0; }
+
+/* Sección de tabla mientras se edita */
+.seccion.editando {
+  border-color: var(--acento);
+  box-shadow: 0 0 0 2px rgba(181, 101, 29, 0.15);
+}
+
+/* ---------- Chips de filtro del gráfico ---------- */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: 0.7rem;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  border: 1px solid var(--borde);
+  background: #fff;
+  color: var(--texto);
+  border-radius: 999px;
+  padding: 0.3rem 0.7rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  line-height: 1.2;
+}
+.chip .punto {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.chip.activo {
+  background: var(--color-chip, var(--acento));
+  border-color: var(--color-chip, var(--acento));
+  color: var(--texto-chip, #fff);
+}
+.chip.activo .punto {
+  background: var(--texto-chip, #fff) !important;
+}
+.unidad {
+  font-weight: normal;
+  color: var(--texto-suave);
+  font-size: 0.85rem;
+}
+
+/* ---------- Tarjetas ---------- */
+.tarjetas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+  margin-top: 0.4rem;
+}
+.tarjeta {
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-top: 4px solid var(--color-gatito, var(--acento));
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  padding: 0.6rem 0.7rem;
+}
+.tarjeta .nombre {
+  font-size: 0.82rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.tarjeta .punto {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--color-gatito);
+  flex-shrink: 0;
+}
+.tarjeta .peso {
+  font-size: 1.55rem;
+  font-weight: 700;
+  margin: 0.15rem 0 0;
+}
+.tarjeta .peso .est { color: var(--naranja); }
+.tarjeta .detalle {
+  font-size: 0.78rem;
+  color: var(--texto-suave);
+  margin-top: 0.1rem;
+}
+.ganancia-pos { color: var(--verde); font-weight: 600; }
+.ganancia-neg { color: var(--rojo); font-weight: 600; }
+
+/* ---------- Gráfico ---------- */
+.grafico-contenedor {
+  position: relative;
+  height: 300px;
+}
+
+/* ---------- Estadísticas ---------- */
+.estadisticas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.estadisticas li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0;
+  border-bottom: 1px solid var(--borde);
+  font-size: 0.92rem;
+}
+.estadisticas li:last-child { border-bottom: none; }
+.estadisticas .punto {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.estadisticas .valor {
+  margin-left: auto;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.estadisticas .media-camada {
+  font-weight: 600;
+  border-top: 2px solid var(--borde);
+}
+
+/* ---------- Tabla ---------- */
+.tabla-contenedor { overflow-x: auto; }
+
+#tabla-pesos {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+#tabla-pesos th {
+  text-align: center;
+  font-size: 0.72rem;
+  color: var(--texto-suave);
+  font-weight: 600;
+  padding: 0.3rem 0.1rem;
+  border-bottom: 2px solid var(--borde);
+  line-height: 1.15;
+}
+#tabla-pesos th .punto {
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  margin-right: 0.2rem;
+}
+#tabla-pesos td {
+  padding: 0.25rem 0.1rem;
+  border-bottom: 1px solid var(--borde);
+  text-align: center;
+  vertical-align: top;
+}
+#tabla-pesos td.fecha {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  color: var(--texto-suave);
+  font-size: 0.75rem;
+  padding-top: 0.55rem;
+}
+
+/* Celda en modo lectura */
+.celda-valor {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.95rem;
+  padding: 0.5rem 0.1rem;
+}
+.celda-valor .est {
+  color: var(--naranja);
+  font-weight: 700;
+}
+.celda-valor.vacia { color: var(--borde); }
+
+.celda-peso input {
+  width: 3rem;
+  padding: 0.35rem 0.1rem;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  /* 16px mínimo: evita el auto-zoom de iOS Safari al enfocar */
+  font-size: 16px;
+  text-align: center;
+  background: #fff;
+  color: var(--texto);
+}
+.celda-peso input:focus {
+  outline: 2px solid var(--acento);
+  border-color: var(--acento);
+}
+.celda-peso input.aviso-salto {
+  border-color: var(--naranja);
+  background: #fff8f0;
+}
+.celda-peso .msj-salto {
+  display: block;
+  color: var(--naranja);
+  font-size: 0.65rem;
+  margin-top: 0.1rem;
+}
+.btn-estimado {
+  display: block;
+  margin: 0.1rem auto 0;
+  border: none;
+  background: none;
+  color: var(--borde);
+  font-size: 1rem;
+  line-height: 1;
+  padding: 0.1rem 0.4rem;
+  cursor: pointer;
+}
+.btn-estimado.activo {
+  color: var(--naranja);
+  font-weight: 700;
+}
+
+.btn-borrar-fila {
+  border: none;
+  background: none;
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+  padding: 0.3rem 0.1rem;
+  cursor: pointer;
+}
+.btn-borrar-fila:hover { color: var(--rojo); }
+
+.anadir-fila {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.7rem;
+  flex-wrap: wrap;
+}
+.anadir-fila input[type="date"] {
+  flex: 1;
+  min-width: 8rem;
+  padding: 0.4rem;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  font-size: 0.9rem;
+  background: #fff;
+  color: var(--texto);
+}
+
+.nota {
+  font-size: 0.78rem;
+  color: var(--texto-suave);
+  margin: 0.6rem 0 0;
+}
+
+/* ---------- Botones ---------- */
+.btn {
+  border: 1px solid var(--borde);
+  background: #fff;
+  color: var(--texto);
+  border-radius: 10px;
+  padding: 0.55rem 0.9rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn:active { transform: scale(0.98); }
+.btn-primario {
+  background: var(--acento);
+  border-color: var(--acento);
+  color: #fff;
+}
+.btn-secundario { color: var(--texto-suave); }
+.btn-mini {
+  padding: 0.35rem 0.7rem;
+  font-size: 0.8rem;
+}
+
+.exportar-botones {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 0.7rem;
+  flex-wrap: wrap;
+}
+.exportar-botones .btn { flex: 1; min-width: 10rem; }
+
+/* ---------- Banners ---------- */
+.banner {
+  margin: 0.7rem 0.75rem 0;
+  padding: 0.6rem 0.8rem;
+  border-radius: var(--radio);
+  background: var(--aviso-fondo);
+  border: 1px solid var(--aviso-borde);
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+.banner-botones {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.barra-inferior {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+}
+.barra-contenido {
+  background: var(--aviso-fondo);
+  border-top: 2px solid var(--aviso-borde);
+  padding: 0.6rem 0.9rem;
+  padding-bottom: calc(0.6rem + env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+.barra-edicion {
+  background: #fdf1e4;
+  border-top-color: var(--acento);
+}
+
+.pie {
+  text-align: center;
+  color: var(--texto-suave);
+  font-size: 0.8rem;
+  padding: 1rem 0 0.5rem;
+}
+
+/* ---------- Pantallas anchas ---------- */
+@media (min-width: 700px) {
+  .cabecera h1 { font-size: 1.6rem; }
+  .tarjetas { grid-template-columns: repeat(4, 1fr); }
+  .grafico-contenedor { height: 380px; }
+  #tabla-pesos { font-size: 0.95rem; }
+  .celda-peso input { width: 4.2rem; }
+}

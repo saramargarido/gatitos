@@ -1,0 +1,152 @@
+{
+  "meta": {
+    "titulo": "Gatitos huérfanos",
+    "fechaNacimiento": "2026-07-11",
+    "fechaRescate": "2026-07-12",
+    "descripcion": "4 gatitos rescatados con 1 día de vida, criados con biberón. Pesaje diario a las 20:00.",
+    "horaPesaje": "20:00"
+  },
+  "gatitos": [
+    { "id": "atigrado", "nombre": "Atigrado", "color": "#B5651D" },
+    { "id": "cremita", "nombre": "Cremita", "color": "#E8B04B" },
+    { "id": "blanco-negro", "nombre": "Blanco y negro", "color": "#3B3B3B" },
+    { "id": "blanco-gris", "nombre": "Blanco y gris", "color": "#8C9BAB" }
+  ],
+  "pesos": [
+    {
+      "fecha": "2026-07-13",
+      "valores": {
+        "atigrado": { "g": 130 },
+        "cremita": { "g": 125 },
+        "blanco-negro": { "g": 117 },
+        "blanco-gris": { "g": 119 }
+      }
+    },
+    {
+      "fecha": "2026-07-14",
+      "valores": {
+        "atigrado": { "g": 123 },
+        "cremita": { "g": 124 },
+        "blanco-negro": { "g": 120 },
+        "blanco-gris": { "g": 115 }
+      }
+    },
+    {
+      "fecha": "2026-07-15",
+      "valores": {
+        "atigrado": { "g": 125 },
+        "cremita": { "g": 138 },
+        "blanco-negro": { "g": 130 },
+        "blanco-gris": { "g": 127 }
+      }
+    },
+    {
+      "fecha": "2026-07-16",
+      "valores": {
+        "atigrado": { "g": 133 },
+        "cremita": { "g": 146 },
+        "blanco-negro": { "g": 142 },
+        "blanco-gris": { "g": 154 }
+      }
+    },
+    {
+      "fecha": "2026-07-17",
+      "valores": {
+        "atigrado": { "g": 144 },
+        "cremita": { "g": 155 },
+        "blanco-negro": { "g": 158 },
+        "blanco-gris": { "g": 151 }
+      }
+    },
+    {
+      "fecha": "2026-07-18",
+      "valores": {
+        "atigrado": { "g": 163 },
+        "cremita": { "g": 168 },
+        "blanco-negro": { "g": 163 },
+        "blanco-gris": { "g": 162 }
+      }
+    },
+    {
+      "fecha": "2026-07-19",
+      "valores": {
+        "atigrado": { "g": 161 },
+        "cremita": { "g": 175 },
+        "blanco-negro": { "g": 167 },
+        "blanco-gris": { "g": 161 }
+      }
+    },
+    {
+      "fecha": "2026-07-20",
+      "valores": {
+        "atigrado": { "g": 173 },
+        "cremita": { "g": 179 },
+        "blanco-negro": { "g": 181 },
+        "blanco-gris": { "g": 181 }
+      }
+    },
+    {
+      "fecha": "2026-07-21",
+      "valores": {
+        "atigrado": { "g": 183 },
+        "cremita": { "g": 190 },
+        "blanco-negro": { "g": 186 },
+        "blanco-gris": { "g": 183 }
+      }
+    },
+    {
+      "fecha": "2026-07-22",
+      "valores": {
+        "atigrado": { "g": 196 },
+        "cremita": { "g": 202 },
+        "blanco-negro": { "g": 198 },
+        "blanco-gris": { "g": 192 }
+      }
+    },
+    {
+      "fecha": "2026-07-23",
+      "valores": {
+        "atigrado": { "g": 213 },
+        "cremita": { "g": 206 },
+        "blanco-negro": { "g": 205 },
+        "blanco-gris": { "g": 198 }
+      }
+    },
+    {
+      "fecha": "2026-07-24",
+      "valores": {
+        "atigrado": { "g": 223 },
+        "cremita": { "g": 226 },
+        "blanco-negro": { "g": 216 },
+        "blanco-gris": { "g": 205 }
+      }
+    },
+    {
+      "fecha": "2026-07-25",
+      "valores": {
+        "atigrado": { "g": 232 },
+        "cremita": { "g": 228 },
+        "blanco-negro": { "g": 220 },
+        "blanco-gris": { "g": 207, "estimado": true }
+      }
+    },
+    {
+      "fecha": "2026-07-26",
+      "valores": {
+        "atigrado": { "g": 244 },
+        "cremita": { "g": 234 },
+        "blanco-negro": { "g": 230 },
+        "blanco-gris": { "g": 222 }
+      }
+    },
+    {
+      "fecha": "2026-07-27",
+      "valores": {
+        "atigrado": { "g": 262 },
+        "cremita": { "g": 241 },
+        "blanco-negro": { "g": 240 },
+        "blanco-gris": { "g": 213 }
+      }
+    }
+  ]
+}
