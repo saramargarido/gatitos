@@ -156,6 +156,24 @@
         "blanco-negro": { "g": 244 },
         "blanco-gris": { "g": 235 }
       }
+    },
+    {
+      "fecha": "2026-07-29",
+      "valores": {
+        "atigrado": { "g": 287 },
+        "cremita": { "g": 258 },
+        "blanco-negro": { "g": 244 },
+        "blanco-gris": { "g": 243 }
+      }
+    },
+    {
+      "fecha": "2026-07-30",
+      "valores": {
+        "atigrado": { "g": 297 },
+        "cremita": { "g": 265 },
+        "blanco-negro": { "g": 266 },
+        "blanco-gris": { "g": 263 }
+      }
     }
   ]
 }
