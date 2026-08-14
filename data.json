@@ -264,6 +264,42 @@
         "blanco-negro": { "g": 438 },
         "blanco-gris": { "g": 437 }
       }
+    },
+    {
+      "fecha": "2026-08-10",
+      "valores": {
+        "atigrado": { "g": 555 },
+        "cremita": { "g": 458 },
+        "blanco-negro": { "g": 448 },
+        "blanco-gris": { "g": 446 }
+      }
+    },
+    {
+      "fecha": "2026-08-11",
+      "valores": {
+        "atigrado": { "g": 554 },
+        "cremita": { "g": 463 },
+        "blanco-negro": { "g": 487 },
+        "blanco-gris": { "g": 462 }
+      }
+    },
+    {
+      "fecha": "2026-08-12",
+      "valores": {
+        "atigrado": { "g": 558 },
+        "cremita": { "g": 469 },
+        "blanco-negro": { "g": 528 },
+        "blanco-gris": { "g": 486 }
+      }
+    },
+    {
+      "fecha": "2026-08-13",
+      "valores": {
+        "atigrado": { "g": 581 },
+        "cremita": { "g": 492 },
+        "blanco-negro": { "g": 532 },
+        "blanco-gris": { "g": 504 }
+      }
     }
   ]
 }
