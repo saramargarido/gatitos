@@ -160,6 +160,7 @@ main {
 }
 .ganancia-pos { color: var(--verde); font-weight: 600; }
 .ganancia-neg { color: var(--rojo); font-weight: 600; }
+.pesaje-viejo { color: var(--naranja); font-weight: 600; }
 
 /* ---------- Gráfico ---------- */
 .grafico-contenedor {

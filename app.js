@@ -3,7 +3,18 @@
    Ediciones: estado en memoria + borrador en localStorage hasta exportar. */
 
 const LS_KEY = 'gatitos-borrador-v1';
-const UMBRAL_SALTO_G = 25;
+
+/* Límites de variación plausible, en proporción del peso previo. Un umbral fijo en
+   gramos no vale a todas las edades: 25 g/día es enorme para un recién nacido de
+   130 g y normal para uno de 600 g. Los valores salen del historial real de esta
+   camada (subidas hasta +21 %/día, bajadas hasta −5 %).
+
+   La subida se mide POR DÍA, porque el crecimiento se acumula: +200 g en dos
+   semanas es normal y en un día no lo es. La bajada se mide en TOTAL, sin dividir
+   entre días: repartir una caída enorme entre muchos días la disimularía (592 g →
+   60 g en 13 días son solo −7 %/día, pero es un error de tecleo evidente). */
+const SUBIDA_MAX_DIARIA = 0.25;
+const BAJADA_MAX_TOTAL = 0.10;
 
 let base = null;      // contenido de data.json tal como se descargó
 let estado = null;    // copia de trabajo con las ediciones
@@ -33,13 +44,6 @@ function fechaLarga(iso) {
 
 function diasEntre(isoA, isoB) {
   return Math.round((parseFecha(isoB) - parseFecha(isoA)) / 86400000);
-}
-
-function fechaMasUnDia(iso) {
-  const f = parseFecha(iso);
-  f.setDate(f.getDate() + 1);
-  const p = (n) => String(n).padStart(2, '0');
-  return `${f.getFullYear()}-${p(f.getMonth() + 1)}-${p(f.getDate())}`;
 }
 
 function hoyISO() {
@@ -88,7 +92,10 @@ function serializar(datos) {
   const n = normalizar(datos);
   const txt = (v) => JSON.stringify(v);
 
+  // Se descartan los campos ausentes: si no, JSON.stringify(undefined) devolvería
+  // undefined y el archivo exportado saldría con JSON inválido.
   const meta = Object.entries(n.meta)
+    .filter(([, v]) => v !== undefined)
     .map(([k, v]) => `    ${txt(k)}: ${txt(v)}`)
     .join(',\n');
 
@@ -189,8 +196,22 @@ function renderTarjetas() {
       const dias = diasEntre(previo.fecha, ultimo.fecha);
       const clase = dif >= 0 ? 'ganancia-pos' : 'ganancia-neg';
       const signo = dif >= 0 ? '+' : '';
-      const sufijo = dias > 1 ? ` en ${dias} días` : ' último día';
+      // Con pesajes irregulares el total no se puede comparar entre gatitos:
+      // si el intervalo es mayor de un día se muestra también el ritmo diario.
+      const sufijo =
+        dias > 1
+          ? ` en ${dias} días · ${signo}${(dif / dias).toFixed(1)} g/día`
+          : ' desde el anterior';
       gananciaHTML = `<span class="${clase}">${signo}${dif} g</span>${sufijo}`;
+    }
+
+    // Cuándo fue el último pesaje: con pesaje irregular, saber si el dato es de
+    // hoy o de hace una semana cambia cómo se lee la tarjeta.
+    let desde = '';
+    if (ultimo) {
+      const d = diasEntre(ultimo.fecha, hoyISO());
+      desde = d <= 0 ? 'pesado hoy' : d === 1 ? 'pesado ayer' : `pesado hace ${d} días`;
+      if (d >= 3) desde = `<span class="pesaje-viejo">${desde}</span>`;
     }
 
     const el = document.createElement('article');
@@ -200,7 +221,7 @@ function renderTarjetas() {
       <div class="nombre"><span class="punto"></span>${g.nombre}</div>
       <p class="peso">${pesoHTML}</p>
       <div class="detalle">${gananciaHTML}</div>
-      <div class="detalle">${edad} días de vida</div>
+      <div class="detalle">${edad} días de vida · ${desde}</div>
     `;
     cont.appendChild(el);
   }
@@ -278,28 +299,31 @@ function renderFiltros() {
 
 function renderGrafico() {
   const filas = pesosOrdenados(estado);
-  const etiquetas = filas.map((f) => fechaCorta(f.fecha));
   const visibles = filtroGatito
     ? estado.gatitos.filter((g) => g.id === filtroGatito)
     : estado.gatitos;
 
+  // Eje X lineal en días de vida: los pesajes ya no son diarios, así que la
+  // separación entre puntos debe ser proporcional al tiempo transcurrido.
+  const dia = (f) => diasEntre(estado.meta.fechaNacimiento, f.fecha);
+
   const datasets = visibles.map((g) => {
-    const puntos = filas.map((f) => {
+    const puntos = [];
+    const estimados = [];
+    for (const f of filas) {
       const v = valorEn(f, g.id);
-      return v ? v.g : null;
-    });
-    const estimados = filas.map((f) => {
-      const v = valorEn(f, g.id);
-      return Boolean(v && v.estimado);
-    });
+      if (!v) continue;
+      puntos.push({ x: dia(f), y: v.g, fecha: f.fecha, estimado: Boolean(v.estimado) });
+      estimados.push(Boolean(v.estimado));
+    }
     return {
       label: g.nombre,
       data: puntos,
       borderColor: g.color,
       backgroundColor: g.color,
-      spanGaps: true,
       tension: 0.25,
-      pointRadius: estimados.map((e) => (e ? 4.5 : 3)),
+      pointRadius: estimados.map((e) => (e ? 4.5 : 2.5)),
+      pointHitRadius: 12,
       pointBackgroundColor: estimados.map((e) => (e ? '#ffffff' : g.color)),
       pointBorderColor: g.color,
       pointBorderWidth: estimados.map((e) => (e ? 2 : 1))
@@ -307,13 +331,16 @@ function renderGrafico() {
   });
 
   // Media de la camada por fecha (solo valores presentes)
-  const medias = filas.map((f) => {
+  const medias = [];
+  for (const f of filas) {
     const vals = estado.gatitos
       .map((g) => valorEn(f, g.id))
       .filter(Boolean)
       .map((v) => v.g);
-    return vals.length ? vals.reduce((s, v) => s + v, 0) / vals.length : null;
-  });
+    if (vals.length) {
+      medias.push({ x: dia(f), y: vals.reduce((s, v) => s + v, 0) / vals.length, fecha: f.fecha });
+    }
+  }
   datasets.push({
     label: 'Media camada',
     data: medias,
@@ -321,31 +348,32 @@ function renderGrafico() {
     borderDash: [6, 4],
     borderWidth: 1.5,
     pointRadius: 0,
-    spanGaps: true,
     tension: 0.25
   });
 
-  const filasRef = filas; // para tooltips
   const config = {
     type: 'line',
-    data: { labels: etiquetas, datasets },
+    data: { datasets },
     options: {
       responsive: true,
       maintainAspectRatio: false,
-      interaction: { mode: 'index', intersect: false },
+      parsing: false,
+      interaction: { mode: 'nearest', axis: 'x', intersect: false },
       plugins: {
         legend: {
           labels: { boxWidth: 12, boxHeight: 12, font: { size: 11 } }
         },
         tooltip: {
           callbacks: {
+            title(items) {
+              const p = items[0].raw;
+              return `${fechaLarga(p.fecha)} · día ${p.x}`;
+            },
             label(ctx) {
               if (ctx.dataset.label === 'Media camada') {
                 return ` Media: ${ctx.parsed.y.toFixed(1)} g`;
               }
-              const g = visibles[ctx.datasetIndex];
-              const v = g ? valorEn(filasRef[ctx.dataIndex], g.id) : null;
-              const marca = v && v.estimado ? ' (estimado)' : '';
+              const marca = ctx.raw.estimado ? ' (estimado)' : '';
               return ` ${ctx.dataset.label}: ${ctx.parsed.y} g${marca}`;
             }
           }
@@ -356,7 +384,15 @@ function renderGrafico() {
           title: { display: true, text: 'Peso (g)' },
           ticks: { font: { size: 11 } }
         },
-        x: { ticks: { font: { size: 11 }, maxRotation: 45 } }
+        x: {
+          type: 'linear',
+          title: { display: true, text: 'Días de vida' },
+          ticks: {
+            font: { size: 11 },
+            maxRotation: 45,
+            callback: (v) => (Number.isInteger(v) ? v : '')
+          }
+        }
       }
     }
   };
@@ -455,11 +491,8 @@ function renderTabla() {
     tbody.appendChild(tr);
   }
 
-  // Fecha propuesta para la fila nueva: día siguiente al último
-  const filas = pesosOrdenados(estado);
-  $('nueva-fecha').value = filas.length
-    ? fechaMasUnDia(filas[filas.length - 1].fecha)
-    : hoyISO();
+  // Los pesajes ya no son diarios: lo más probable es que estés apuntando el de hoy
+  $('nueva-fecha').value = hoyISO();
 }
 
 /* ---------- Ediciones ---------- */
@@ -534,15 +567,20 @@ function avisarSalto(input, idGatito, fechaISO) {
   const previo = valorAnterior(idGatito, fechaISO);
   if (!previo) return;
 
-  const dias = diasEntre(previo.fecha, fechaISO);
-  const umbral = UMBRAL_SALTO_G * Math.max(1, dias);
-  if (Math.abs(n - previo.g) > umbral) {
-    input.classList.add('aviso-salto');
-    const msj = document.createElement('span');
-    msj.className = 'msj-salto';
-    msj.textContent = `¿Error? ${previo.g} g el ${fechaCorta(previo.fecha)}`;
-    celda.appendChild(msj);
-  }
+  const dias = Math.max(1, diasEntre(previo.fecha, fechaISO));
+  const variacion = (n - previo.g) / previo.g; // proporción acumulada
+
+  let motivo = null;
+  if (variacion / dias > SUBIDA_MAX_DIARIA) motivo = '¿Error?';
+  else if (variacion < -BAJADA_MAX_TOTAL) motivo = '¿Bajada real?';
+  if (!motivo) return;
+
+  input.classList.add('aviso-salto');
+  const msj = document.createElement('span');
+  msj.className = 'msj-salto';
+  const cuando = dias === 1 ? fechaCorta(previo.fecha) : `${fechaCorta(previo.fecha)}, ${dias} d`;
+  msj.textContent = `${motivo} ${previo.g} g el ${cuando}`;
+  celda.appendChild(msj);
 }
 
 /* Tras cada edición: refrescar vistas sin tocar la tabla, para no perder el foco

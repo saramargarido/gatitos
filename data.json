@@ -3,8 +3,7 @@
     "titulo": "Gatitos huérfanos",
     "fechaNacimiento": "2026-07-11",
     "fechaRescate": "2026-07-12",
-    "descripcion": "4 gatitos rescatados con 1 día de vida, criados con biberón. Pesaje diario a las 20:00.",
-    "horaPesaje": "20:00"
+    "descripcion": "4 gatitos rescatados con 1 día de vida, criados con biberón. Pesaje diario hasta el 17/08/2026; desde entonces, en fechas sueltas."
   },
   "gatitos": [
     { "id": "atigrado", "nombre": "Atigrado", "color": "#B5651D" },
